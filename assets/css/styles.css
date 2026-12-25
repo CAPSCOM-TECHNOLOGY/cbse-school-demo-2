@@ -64,7 +64,7 @@ body {
   background: var(--ivory);
   color: var(--ink);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -90,8 +90,8 @@ ul, ol { list-style: none; }
   .container { padding: 0 32px; }
 }
 
-.section { padding: 72px 0; position: relative; }
-@media (min-width: 992px) { .section { padding: 98px 0; } }
+.section { padding: 52px 0; position: relative; }
+@media (min-width: 992px) { .section { padding: 68px 0; } }
 .section-sage { background: var(--sage); }
 .section-ivory-deep { background: var(--ivory-deep); }
 .section-emerald {
@@ -158,7 +158,7 @@ ul, ol { list-style: none; }
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-bottom: 42px;
+  margin-bottom: 28px;
 }
 
 @media (min-width: 820px) {
@@ -172,7 +172,7 @@ ul, ol { list-style: none; }
 .head-center {
   text-align: center;
   max-width: 680px;
-  margin: 0 auto 46px;
+  margin: 0 auto 30px;
 }
 
 .head-center .lead-copy { margin: 0 auto; }
@@ -720,26 +720,38 @@ ul, ol { list-style: none; }
    Scroll Reveal
    ========================================================================== */
 .reveal, .reveal-scale {
-  opacity: 0;
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition: opacity 0.42s var(--ease), transform 0.42s var(--ease);
 }
 
-.reveal { transform: translateY(24px); }
-.reveal-scale { transform: scale(0.95) translateY(16px); }
-.reveal.in-view, .reveal-scale.in-view { opacity: 1; transform: none; }
+html.js-reveal .reveal,
+html.js-reveal .reveal-scale {
+  opacity: 0;
+}
+
+html.js-reveal .reveal { transform: translateY(14px); }
+html.js-reveal .reveal-scale { transform: scale(0.98) translateY(12px); }
+
+html.js-reveal .reveal.in-view,
+html.js-reveal .reveal-scale.in-view {
+  opacity: 1;
+  transform: none;
+}
 
 .stagger > * {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+  transition: opacity 0.38s var(--ease), transform 0.38s var(--ease);
 }
 
-.stagger.in-view > * { opacity: 1; transform: none; }
-.stagger.in-view > *:nth-child(2) { transition-delay: 0.08s; }
-.stagger.in-view > *:nth-child(3) { transition-delay: 0.16s; }
-.stagger.in-view > *:nth-child(4) { transition-delay: 0.24s; }
-.stagger.in-view > *:nth-child(5) { transition-delay: 0.32s; }
-.stagger.in-view > *:nth-child(6) { transition-delay: 0.40s; }
+html.js-reveal .stagger > * {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+html.js-reveal .stagger.in-view > * { opacity: 1; transform: none; }
+html.js-reveal .stagger.in-view > *:nth-child(2) { transition-delay: 0.04s; }
+html.js-reveal .stagger.in-view > *:nth-child(3) { transition-delay: 0.08s; }
+html.js-reveal .stagger.in-view > *:nth-child(4) { transition-delay: 0.12s; }
+html.js-reveal .stagger.in-view > *:nth-child(5) { transition-delay: 0.16s; }
+html.js-reveal .stagger.in-view > *:nth-child(6) { transition-delay: 0.20s; }
 
 /* ==========================================================================
    Co-Curricular Strip

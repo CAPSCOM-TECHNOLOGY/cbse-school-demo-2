@@ -307,19 +307,37 @@
   function initObservers() {
     const line = document.getElementById('scrollLine');
     const nav = document.getElementById('pillNav');
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      line.style.width = max > 0 ? `${(y / max) * 100}%` : '0%';
-      nav.classList.toggle('scrolled', y > 30);
-    }, { passive: true });
+    const revealTargets = Array.from(document.querySelectorAll('.reveal, .reveal-scale, .stagger'));
+
+    function revealVisible() {
+      const limit = window.innerHeight + 160;
+      revealTargets.forEach((el) => {
+        if (el.classList.contains('in-view')) return;
+        if (el.getBoundingClientRect().top <= limit) {
+          el.classList.add('in-view');
+        }
+      });
+    }
+
+    document.documentElement.classList.add('js-reveal');
+    revealVisible();
 
     const ro = new IntersectionObserver((entries, obs) => {
       entries.forEach((en) => {
         if (en.isIntersecting) { en.target.classList.add('in-view'); obs.unobserve(en.target); }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal, .reveal-scale, .stagger').forEach((el) => ro.observe(el));
+    }, { threshold: 0.01, rootMargin: '0px 0px 180px 0px' });
+    revealTargets.forEach((el) => {
+      if (!el.classList.contains('in-view')) ro.observe(el);
+    });
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      line.style.width = max > 0 ? `${(y / max) * 100}%` : '0%';
+      nav.classList.toggle('scrolled', y > 30);
+      revealVisible();
+    }, { passive: true });
 
     const co = new IntersectionObserver((entries, obs) => {
       entries.forEach((en) => {
